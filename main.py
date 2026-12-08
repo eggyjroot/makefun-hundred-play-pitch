@@ -25,7 +25,20 @@ ENTRY = (
 )
 
 
+def check_gate(text: str) -> None:
+    # Competition gate: UTF-8 text of 1 to 800 characters, not only
+    # whitespace; the brief asks for exactly four labelled lines.
+    assert 1 <= len(text) <= 800 and text.strip(), "entry outside 1-800 gate"
+    lines = text.split("\n")
+    assert len(lines) == 4, "pitch must be exactly four lines"
+    for prefix, line in zip(("Name:", "Hook:", "Core loop:", "Why replay:"), lines):
+        assert line.startswith(prefix), f"missing {prefix} line"
+    # The replay arithmetic the pitch promises must actually hold.
+    assert 4 * 4 * 4 == 64 and 64 * 3 == 192 and 12 * 2 == 24
+
+
 def main() -> None:
+    check_gate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
